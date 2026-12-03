@@ -1,0 +1,128 @@
+/* Blend Lab — dark laboratory theme, flat colours, big readable letters. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0d1320;
+  color: #eef2ff;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 860px; margin: 0 auto; padding: 24px 20px 40px; }
+.screen[hidden] { display: none; }
+
+/* ---- start screen ---- */
+.title {
+  font-size: 64px; letter-spacing: 4px; margin: 8px 0 0; text-align: center;
+  color: #7cf29c;
+}
+.title span { color: #6ec1ff; }
+.title.small { font-size: 44px; }
+.tagline { text-align: center; color: #aab4d4; font-size: 19px; margin: 6px 0 22px; }
+.howto {
+  background: #161e33; border: 1px solid #2a3554; border-radius: 14px;
+  padding: 18px 24px; margin: 0 auto 18px; max-width: 620px;
+}
+.howto h2 { margin: 0 0 10px; font-size: 20px; color: #ffd166; }
+.howto ol { margin: 0; padding-left: 22px; line-height: 1.75; font-size: 17px; }
+.howto b { color: #7cf29c; }
+.controls { color: #aab4d4; font-size: 15px; margin: 12px 0 0; }
+.controls b { color: #eef2ff; }
+.best { text-align: center; color: #ffd166; font-size: 16px; margin: 6px 0 18px; }
+.btn {
+  display: block; margin: 0 auto; cursor: pointer; border: none; border-radius: 10px;
+  background: #7cf29c; color: #0d1320; font-size: 18px; font-weight: 700;
+  padding: 12px 28px;
+}
+.btn:hover { background: #93f7ae; }
+.btn.big { font-size: 22px; padding: 15px 40px; }
+.btn.ghost { background: #232c47; color: #eef2ff; }
+.btn.ghost:hover { background: #2e3a5c; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+/* display:block above beats the browser's own [hidden] rule, so hide it here. */
+.btn[hidden] { display: none; }
+
+/* ---- flask decoration on the start screen ---- */
+.flask-deco {
+  width: 90px; height: 90px; margin: 10px auto 0; position: relative;
+  border: 4px solid #6ec1ff; border-top: none; border-radius: 0 0 45px 45px;
+  background: linear-gradient(#6ec1ff33, #7cf29c55);
+}
+.flask-deco::before {
+  content: ""; position: absolute; left: 50%; top: -34px; transform: translateX(-50%);
+  width: 26px; height: 34px; border: 4px solid #6ec1ff; border-bottom: none; border-radius: 6px 6px 0 0;
+}
+.bubble { position: absolute; bottom: 12px; border-radius: 50%; background: #7cf29c; }
+.b1 { width: 12px; height: 12px; left: 18px; }
+.b2 { width: 8px; height: 8px; left: 44px; bottom: 26px; }
+.b3 { width: 14px; height: 14px; right: 16px; bottom: 8px; background: #6ec1ff; }
+
+/* ---- play screen ---- */
+.hud { display: flex; justify-content: space-between; font-size: 18px; color: #aab4d4; margin-bottom: 10px; }
+.hud b { color: #fff; font-size: 20px; }
+.timer {
+  position: relative; height: 26px; background: #1a2338; border-radius: 13px; overflow: hidden;
+  border: 1px solid #2a3554; margin-bottom: 18px;
+}
+.timer-fill { height: 100%; width: 100%; background: #7cf29c; transition: width 0.1s linear; }
+.timer-fill.warn { background: #ffd166; }
+.timer-fill.low { background: #ff6b6b; }
+.timer span {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; color: #0d1320;
+}
+.flasks { display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+.flask { width: 190px; text-align: center; }
+.flask-neck {
+  width: 44px; height: 30px; margin: 0 auto; border: 4px solid #6ec1ff; border-bottom: none;
+  border-radius: 8px 8px 0 0;
+}
+.flask-body {
+  border: 4px solid #6ec1ff; border-radius: 0 0 70px 70px; height: 96px;
+  background: linear-gradient(#6ec1ff26, #6ec1ff59);
+  display: flex; align-items: center; justify-content: center;
+}
+.flask-word { font-size: 30px; font-weight: 800; letter-spacing: 1px; color: #fff; text-transform: lowercase; }
+.plus { font-size: 44px; font-weight: 800; color: #ffd166; padding-bottom: 18px; }
+.arrow { text-align: center; color: #7cf29c; font-size: 26px; line-height: 1.1; margin: 2px 0; }
+.beaker {
+  background: #161e33; border: 1px solid #2a3554; border-radius: 14px;
+  padding: 20px 16px 14px; text-align: center;
+}
+.slots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 56px; }
+.slot {
+  width: 46px; height: 54px; border: 2px solid #3a4a72; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 800; text-transform: uppercase; background: #0d1320;
+}
+.slot.filled { border-color: #7cf29c; color: #7cf29c; }
+.slot.hinted { border-color: #ffd166; color: #ffd166; }
+.slot.correct { border-color: #7cf29c; background: #7cf29c; color: #0d1320; }
+.slot.wrong { border-color: #ff6b6b; color: #ff6b6b; animation: shake 0.3s; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.blend-hint { color: #aab4d4; margin: 12px 0 0; font-size: 15px; }
+.message { min-height: 52px; text-align: center; font-size: 17px; line-height: 1.5; margin: 14px 0; }
+.message.good { color: #7cf29c; }
+.message.bad { color: #ff6b6b; }
+.message .fact { display: block; color: #aab4d4; font-size: 15px; margin-top: 4px; }
+.actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
+.actions .btn { margin: 0; }
+.keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.kb-row { display: flex; gap: 6px; }
+.key {
+  min-width: 44px; height: 46px; padding: 0 10px; border: 1px solid #2a3554; border-radius: 8px;
+  background: #1a2338; color: #eef2ff; font-size: 17px; font-weight: 700; cursor: pointer;
+}
+.key:hover { background: #2e3a5c; }
+.key.wide { min-width: 70px; font-size: 14px; color: #ffd166; }
+
+/* ---- end screen ---- */
+.rank { text-align: center; font-size: 30px; font-weight: 800; color: #ffd166; margin: 4px 0; }
+.final-score { text-align: center; font-size: 64px; font-weight: 800; color: #7cf29c; margin: 6px 0 18px; }
+.final-score small { font-size: 20px; color: #aab4d4; }
+.stats { display: flex; gap: 12px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+.stat {
+  background: #161e33; border: 1px solid #2a3554; border-radius: 12px;
+  padding: 14px 18px; text-align: center; min-width: 130px;
+}
+.stat b { display: block; font-size: 26px; color: #fff; }
+.stat span { font-size: 14px; color: #aab4d4; }

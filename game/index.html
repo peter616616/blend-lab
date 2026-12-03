@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend Lab — the portmanteau forge</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <!-- Start screen: title, how to play, best score, start button -->
+  <section id="screen-start" class="screen">
+    <div class="flask-deco" aria-hidden="true"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span></div>
+    <h1 class="title">BLEND <span>LAB</span></h1>
+    <p class="tagline">Two words walk in. One word walks out.</p>
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li>Two words pour into the flask — <b>smoke</b> + <b>fog</b>.</li>
+        <li>Type the <b>one word</b> they blend into — <b>smog</b>.</li>
+        <li>10 rounds, 30 seconds each. Fast blends earn a time bonus, streaks add extra points, hints cost 25.</li>
+      </ol>
+      <p class="controls">Type letters &middot; <b>Enter</b> to submit &middot; <b>H</b> for a hint &middot; <b>Backspace</b> to erase</p>
+    </div>
+    <p class="best" id="best-line">No blends brewed yet — be the first.</p>
+    <button class="btn big" id="btn-start">Start brewing</button>
+  </section>
+
+  <!-- Play screen: round header, timer, flasks, blend slots, keyboard -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-item">ROUND <b id="hud-round">1/10</b></div>
+      <div class="hud-item">SCORE <b id="hud-score">0</b></div>
+      <div class="hud-item">STREAK <b id="hud-streak">0</b></div>
+    </header>
+    <div class="timer" aria-label="time left"><div class="timer-fill" id="timer-fill"></div><span id="timer-text">30</span></div>
+    <div class="flasks">
+      <div class="flask"><div class="flask-neck"></div><div class="flask-body"><span class="flask-word" id="word-a">smoke</span></div></div>
+      <div class="plus">+</div>
+      <div class="flask"><div class="flask-neck"></div><div class="flask-body"><span class="flask-word" id="word-b">fog</span></div></div>
+    </div>
+    <div class="arrow" aria-hidden="true">&#9660;</div>
+    <div class="beaker">
+      <div class="slots" id="slots"></div>
+      <p class="blend-hint" id="blend-hint">Type the blended word</p>
+    </div>
+    <p class="message" id="message"></p>
+    <div class="actions">
+      <button class="btn ghost" id="btn-hint">Hint &minus;25</button>
+      <button class="btn" id="btn-submit">Mix it! (Enter)</button>
+      <button class="btn big" id="btn-next" hidden>Next round &rarr;</button>
+    </div>
+    <div class="keyboard" id="keyboard"></div>
+  </section>
+
+  <!-- End screen: rank, score, stats, play again -->
+  <section id="screen-end" class="screen" hidden>
+    <h1 class="title small">REACTION COMPLETE!</h1>
+    <p class="rank" id="end-rank">Word Wizard</p>
+    <p class="final-score"><span id="end-score">0</span> <small>points</small></p>
+    <div class="stats">
+      <div class="stat"><b id="stat-correct">0/10</b><span>blends solved</span></div>
+      <div class="stat"><b id="stat-streak">0</b><span>best streak</span></div>
+      <div class="stat"><b id="stat-wrong">0</b><span>wrong guesses</span></div>
+      <div class="stat"><b id="stat-hints">0</b><span>hints used</span></div>
+    </div>
+    <button class="btn big" id="btn-again">Brew again</button>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
