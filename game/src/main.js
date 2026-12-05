@@ -117,7 +117,7 @@ window.addEventListener('keydown', (event) => {
     if (key === 'Enter' || key === 'n' || key === 'N') doNext();
     return;
   }
-  if (/^[a-zA-Z]$/.test(key)) doType(key.toLowerCase());
+  if (/^[a-zA-Z]$/.test(key) && key !== 'h' && key !== 'H') doType(key.toLowerCase());
   else if (key === 'Backspace') { event.preventDefault(); doErase(); }
   else if (key === 'Enter') doSubmit();
   else if (key === 'h' || key === 'H') doHint();
